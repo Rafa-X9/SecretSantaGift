@@ -19,11 +19,17 @@ div.grid-square {
 }
 
 div.player {
-    background-image: url("../images/chelseaLogo.jpg");
+    background-image: url("/images/chelseaLogo.jpg");
     background-position: center;
     background-size: contain;
 }
 
 div#button-container {
     margin-top: 20px;
+}
+
+div.end-square {
+    background-image: url("/images/chequeredFlag.jpg");
+    background-position: center;
+    background-size: contain;
 }
