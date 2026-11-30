@@ -23,6 +23,9 @@ document.addEventListener("keydown", function (event) {
         moveRight();
 });
 
+
+// Creates the game's grid with the given length and height.
+// There must be a div in the document with the id "grid-container".
 function generateGrid(length, height) {
     gridLength = length;
     gridHeight = height;
@@ -45,6 +48,8 @@ function generateGrid(length, height) {
     gridContainerElement.innerHTML = html;
 }
 
+// Creates the buttons the user can click to use for movement.
+// There must be a div with the id "button-container" in the document.
 function generateButtons() {
     const html = `
         <button onclick="moveUp()" style="margin-left: 27px; margin-bottom: 5px;">^</button> <br>
@@ -55,11 +60,13 @@ function generateButtons() {
     buttonContainerElement.innerHTML = html;
 }
 
+// Gets the id of the grid square at given x and y positions.
+// The id of each grid square follows the format "square-${x}-${y}".
 function getGridSquareId(x, y) {
-    //id of each grid square is "square-{x}-{y}"
     return `#square-${x}-${y}`;
 }
 
+// Positions the player in the grid square at given x and y positions.
 function setStartingPosition(x, y) {
     currentX = x;
     currentY = y;
@@ -71,32 +78,39 @@ function setStartingPosition(x, y) {
     gridElement.classList.add("player");
 }
 
+// Sets the grid square to be the game's final square.
+// When it's reached, the user is redirected to domain.com/nextPage.
 function setFinalPosition(x, y, nextPage) {
     const squareElement = document.querySelector(getGridSquareId(x, y));
     squareElement.classList.add("end-square");
     next = nextPage;
 }
 
+// Moves the player to the right, if possible.
 function moveRight() {
     if (currentY < gridLength - 1)
         movePlayerTo(currentX, currentY + 1);
 }
 
+// Moves the player to the left, if possible.
 function moveLeft() {
     if (currentY > 0)
         movePlayerTo(currentX, currentY - 1);
 }
 
+// Moves the player downwards, if possible.
 function moveDown() {
     if (currentX < gridHeight - 1)
         movePlayerTo(currentX + 1, currentY);
 }
 
+// Moves the player upwards, if possible.
 function moveUp() {
     if (currentX > 0)
         movePlayerTo(currentX - 1, currentY);
 }
 
+// Moves the player to the grid square at given x and y positions.
 function movePlayerTo(x, y) {
     const currentPosition = document.querySelector(getGridSquareId(currentX, currentY));
     const newPosition = document.querySelector(getGridSquareId(x, y));
@@ -108,6 +122,7 @@ function movePlayerTo(x, y) {
     checkForEnd();
 }
 
+// Checks if the player has reached the final square.
 function checkForEnd() {
     const endSquare = document.querySelector(".end-square");
     if (endSquare.classList.contains("player"))
