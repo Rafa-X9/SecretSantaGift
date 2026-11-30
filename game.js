@@ -9,6 +9,8 @@ let currentY = 0;
 let next = null;
 let hasLost = false;
 
+const impossibleEvans = [];
+
 generateButtons();
 
 document.addEventListener("keydown", function (event) {
@@ -78,6 +80,7 @@ function setImpossibleEvans(squares) {
         const square = squares[i];
         const squareElement = document.querySelector(getGridSquareId(square.x, square.y));
         squareElement.classList.add("impossibleEvan");
+        impossibleEvans.push(square);
     }
 }
 
@@ -150,6 +153,8 @@ function movePlayerTo(x, y) {
 
     checkForEnd();
     checkForImpossibleEvan();
+    moveImpossibleEvans();
+    checkForImpossibleEvan();
 }
 
 // Checks if the player has reached the final square.
@@ -177,4 +182,38 @@ function playerLost() {
         <button onclick="window.location.reload()">Restart</button>
     `;
     lossElement.innerHTML = html;
+}
+
+// Makes a move for each ImpossibleEvan on the grid.
+// For now, each ImpossibleEvan moves one square upwards.
+function moveImpossibleEvans() {
+    const newSquaresList = [];
+    for (let i = 0; i < impossibleEvans.length; i++) {
+        const square = impossibleEvans[i];
+        const squareElement = document.querySelector(getGridSquareId(square.x, square.y));
+
+        const newSquare = {
+            x: square.x - 1,
+            y: square.y
+        };
+        const newSquareElement = document.querySelector(getGridSquareId(newSquare.x, newSquare.y));
+
+        if (newSquare.x < 0
+            || newSquare.x >= gridLength
+            || newSquare.y < 0
+            || newSquare.y >= gridHeight
+            || newSquareElement.classList.contains("obstacle")
+        ) {
+            newSquaresList.push(square);
+            continue;
+        }
+
+        squareElement.classList.remove("impossibleEvan");
+        newSquareElement.classList.add("impossibleEvan");
+        newSquaresList.push(newSquare);
+    }
+
+    impossibleEvans.splice(0, impossibleEvans.length);
+    for (let i = 0; i < newSquaresList.length; i++)
+        impossibleEvans.push(newSquaresList[i]);
 }
