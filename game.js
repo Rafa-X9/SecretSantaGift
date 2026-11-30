@@ -1,9 +1,12 @@
 const gridContainerElement = document.querySelector("#grid-container");
+const buttonContainerElement = document.querySelector("#button-container");
 
 let gridLength = 0;
 let gridHeight = 0;
 let currentX = 0;
 let currentY = 0;
+
+generateButtons();
 
 document.addEventListener("keydown", function (event) {
     if (event.repeat) return;
@@ -38,6 +41,16 @@ function generateGrid(length, height) {
 
     html += '</div>';
     gridContainerElement.innerHTML = html;
+}
+
+function generateButtons() {
+    const html = `
+        <button onclick="moveUp()" style="margin-left: 27px; margin-bottom: 5px;">^</button> <br>
+        <button onclick="moveLeft()">&lt;</button>
+        <button onclick="moveDown()">v</button>
+        <button onclick="moveRight()">&gt;</button>
+    `;
+    buttonContainerElement.innerHTML = html;
 }
 
 function getGridSquareId(x, y) {
