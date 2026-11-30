@@ -6,6 +6,8 @@ let gridHeight = 0;
 let currentX = 0;
 let currentY = 0;
 
+let next = null;
+
 generateButtons();
 
 document.addEventListener("keydown", function (event) {
@@ -69,6 +71,12 @@ function setStartingPosition(x, y) {
     gridElement.classList.add("player");
 }
 
+function setFinalPosition(x, y, nextPage) {
+    const squareElement = document.querySelector(getGridSquareId(x, y));
+    squareElement.classList.add("end-square");
+    next = nextPage;
+}
+
 function moveRight() {
     if (currentY < gridLength - 1)
         movePlayerTo(currentX, currentY + 1);
@@ -97,4 +105,11 @@ function movePlayerTo(x, y) {
     newPosition.classList.add("player");
     currentX = x;
     currentY = y;
+    checkForEnd();
+}
+
+function checkForEnd() {
+    const endSquare = document.querySelector(".end-square");
+    if (endSquare.classList.contains("player"))
+        window.location.href = `/${next}`;
 }
