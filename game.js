@@ -1,12 +1,9 @@
 const gridContainerElement = document.querySelector("#grid-container");
-const gridLength = 10;
-const gridHeight = 10;
 
-let currentX = 2;
+let gridLength = 0;
+let gridHeight = 0;
+let currentX = 0;
 let currentY = 0;
-
-generateGrid(gridLength, gridHeight);
-setStartingPosition(currentX, currentY);
 
 document.addEventListener("keydown", function (event) {
     if (event.repeat) return;
@@ -22,6 +19,9 @@ document.addEventListener("keydown", function (event) {
 });
 
 function generateGrid(length, height) {
+    gridLength = length;
+    gridHeight = height;
+
     let html = "";
 
     html += '<div id="grid-container">';
@@ -46,6 +46,8 @@ function getGridSquareId(x, y) {
 }
 
 function setStartingPosition(x, y) {
+    currentX = x;
+    currentY = y;
 
     const gridElement = document.querySelector(`#square-${x}-${y}`);
     if (!gridElement)
