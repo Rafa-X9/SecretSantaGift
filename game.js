@@ -60,6 +60,16 @@ function generateButtons() {
     buttonContainerElement.innerHTML = html;
 }
 
+// Sets all given squares as obstacles, i.e. squares the player can't step in.
+// The parameter must be a list of objects with x and y properties.
+function setObstacles(squares) {
+    for (let i = 0; i < squares.length; i++) {
+        const square = squares[i];
+        const squareElement = document.querySelector(getGridSquareId(square.x, square.y));
+        squareElement.classList.add("obstacle");
+    }
+}
+
 // Gets the id of the grid square at given x and y positions.
 // The id of each grid square follows the format "square-${x}-${y}".
 function getGridSquareId(x, y) {
@@ -111,9 +121,13 @@ function moveUp() {
 }
 
 // Moves the player to the grid square at given x and y positions.
+// If the given square is an obstacle, this function does nothing.
 function movePlayerTo(x, y) {
     const currentPosition = document.querySelector(getGridSquareId(currentX, currentY));
     const newPosition = document.querySelector(getGridSquareId(x, y));
+
+    if (newPosition.classList.contains("obstacle"))
+        return;
 
     currentPosition.classList.remove("player");
     newPosition.classList.add("player");

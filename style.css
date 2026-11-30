@@ -33,3 +33,9 @@ div.end-square {
     background-position: center;
     background-size: contain;
 }
+
+div.obstacle {
+    background-image: url("/images/prohibited.webp");
+    background-position: center;
+    background-size: contain;
+}
