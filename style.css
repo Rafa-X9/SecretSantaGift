@@ -39,3 +39,9 @@ div.obstacle {
     background-position: center;
     background-size: contain;
 }
+
+div.impossibleEvan {
+    background-image: url("/images/impossibleEvan.png");
+    background-position: center;
+    background-size: contain;
+}

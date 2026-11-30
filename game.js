@@ -7,6 +7,7 @@ let currentX = 0;
 let currentY = 0;
 
 let next = null;
+let hasLost = false;
 
 generateButtons();
 
@@ -70,6 +71,16 @@ function setObstacles(squares) {
     }
 }
 
+// Adds an ImpossibleEvan in each of the given squares. They will chase the player.
+// The parameter must be a list of objects with x and y properties.
+function setImpossibleEvans(squares) {
+    for (let i = 0; i < squares.length; i++) {
+        const square = squares[i];
+        const squareElement = document.querySelector(getGridSquareId(square.x, square.y));
+        squareElement.classList.add("impossibleEvan");
+    }
+}
+
 // Gets the id of the grid square at given x and y positions.
 // The id of each grid square follows the format "square-${x}-${y}".
 function getGridSquareId(x, y) {
@@ -121,8 +132,11 @@ function moveUp() {
 }
 
 // Moves the player to the grid square at given x and y positions.
+// If the player has already lost the game, this function does nothing.
 // If the given square is an obstacle, this function does nothing.
 function movePlayerTo(x, y) {
+    if (hasLost) return;
+
     const currentPosition = document.querySelector(getGridSquareId(currentX, currentY));
     const newPosition = document.querySelector(getGridSquareId(x, y));
 
@@ -133,7 +147,9 @@ function movePlayerTo(x, y) {
     newPosition.classList.add("player");
     currentX = x;
     currentY = y;
+
     checkForEnd();
+    checkForImpossibleEvan();
 }
 
 // Checks if the player has reached the final square.
@@ -141,4 +157,24 @@ function checkForEnd() {
     const endSquare = document.querySelector(".end-square");
     if (endSquare.classList.contains("player"))
         window.location.href = `/${next}`;
+}
+
+// Checks if the player is in the same square as an ImpossibleEvan.
+// If they are, the game ends, with the player losing.
+function checkForImpossibleEvan() {
+    const currentSquare = document.querySelector(getGridSquareId(currentX, currentY));
+    if (currentSquare.classList.contains("impossibleEvan")) {
+        hasLost = true;
+        playerLost();
+    }
+}
+
+// Tells the player they lost, prompting then to restart.
+function playerLost() {
+    const lossElement = document.querySelector("#loss-container");
+    const html = `
+        <h2>You lost :(</h2>
+        <button onclick="window.location.reload()">Restart</button>
+    `;
+    lossElement.innerHTML = html;
 }
