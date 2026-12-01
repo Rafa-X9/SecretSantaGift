@@ -192,21 +192,8 @@ function moveImpossibleEvans() {
         const square = impossibleEvans[i];
         const squareElement = document.querySelector(getGridSquareId(square.x, square.y));
 
-        const newSquare = {
-            x: square.x - 1,
-            y: square.y
-        };
+        const newSquare = getImpossibleEvanMove(square.x, square.y);
         const newSquareElement = document.querySelector(getGridSquareId(newSquare.x, newSquare.y));
-
-        if (newSquare.x < 0
-            || newSquare.x >= gridLength
-            || newSquare.y < 0
-            || newSquare.y >= gridHeight
-            || newSquareElement.classList.contains("obstacle")
-        ) {
-            newSquaresList.push(square);
-            continue;
-        }
 
         squareElement.classList.remove("impossibleEvan");
         newSquareElement.classList.add("impossibleEvan");
@@ -216,4 +203,31 @@ function moveImpossibleEvans() {
     impossibleEvans.splice(0, impossibleEvans.length);
     for (let i = 0; i < newSquaresList.length; i++)
         impossibleEvans.push(newSquaresList[i]);
+}
+
+// Calculates the new position of the ImpossibleEvan at given x and y positions.
+function getImpossibleEvanMove(x, y) {
+    const newPosition = { x, y };
+
+    if (currentY < y && impossibleEvanCanMoveTo(newPosition.x, newPosition.y - 1))
+        newPosition.y--;
+    else if (currentY > y && impossibleEvanCanMoveTo(newPosition.x, newPosition.y + 1))
+        newPosition.y++;
+
+    if (currentX < x && impossibleEvanCanMoveTo(newPosition.x - 1, newPosition.y))
+        newPosition.x--;
+    else if (currentX > x && impossibleEvanCanMoveTo(newPosition.x + 1, newPosition.y - 1))
+        newPosition.x++;
+
+    return newPosition;
+}
+
+// Returns whether an ImpossibleEvan can move to the square at given x and y positions.
+function impossibleEvanCanMoveTo(x, y) {
+    if (x < 0 || y < 0 || x >= gridLength || y >= gridHeight)
+        return false;
+
+    const square = document.querySelector(getGridSquareId(x, y));
+    return !square.classList.contains("impossibleEvan")
+        && !square.classList.contains("obstacle");
 }
