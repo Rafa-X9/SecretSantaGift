@@ -224,7 +224,7 @@ function getImpossibleEvanMove(x, y) {
 
 // Returns whether an ImpossibleEvan can move to the square at given x and y positions.
 function impossibleEvanCanMoveTo(x, y) {
-    if (x < 0 || y < 0 || x >= gridLength || y >= gridHeight)
+    if (x < 0 || y < 0 || x >= gridHeight || y >= gridLength)
         return false;
 
     const square = document.querySelector(getGridSquareId(x, y));
