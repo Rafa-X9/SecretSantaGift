@@ -8,6 +8,11 @@
 
 <body>
 
+    <h2>
+        Use arrows, WASD, or the buttons below to move.
+        Reach the chequered flag!
+    </h2>
+
     <div id="loss-container">
     </div>
 
@@ -19,18 +24,9 @@
 
     <script src="../game.js"></script>
     <script>
-        generateGrid(8, 8);
-        setStartingPosition(1, 1);
-        setFinalPosition(7, 7, "index.html");
-        setObstacles([
-            { x: 2, y: 2 },
-            { x: 1, y: 2 },
-            { x: 2, y: 1 }
-        ]);
-        setImpossibleEvans([
-            { x: 6, y: 6 },
-            { x: 6, y: 4 }
-        ]);
+        generateGrid(10, 3);
+        setStartingPosition(1, 0);
+        setFinalPosition(1, 9, "levels/2.html");
     </script>
 </body>
 
