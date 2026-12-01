@@ -209,14 +209,14 @@ function moveImpossibleEvans() {
 function getImpossibleEvanMove(x, y) {
     const newPosition = { x, y };
 
-    if (currentY < y && impossibleEvanCanMoveTo(newPosition.x, newPosition.y - 1))
+    if (currentY < newPosition.y && impossibleEvanCanMoveTo(newPosition.x, newPosition.y - 1))
         newPosition.y--;
-    else if (currentY > y && impossibleEvanCanMoveTo(newPosition.x, newPosition.y + 1))
+    else if (currentY > newPosition.y && impossibleEvanCanMoveTo(newPosition.x, newPosition.y + 1))
         newPosition.y++;
 
-    if (currentX < x && impossibleEvanCanMoveTo(newPosition.x - 1, newPosition.y))
+    if (currentX < newPosition.x && impossibleEvanCanMoveTo(newPosition.x - 1, newPosition.y))
         newPosition.x--;
-    else if (currentX > x && impossibleEvanCanMoveTo(newPosition.x + 1, newPosition.y - 1))
+    else if (currentX > newPosition.x && impossibleEvanCanMoveTo(newPosition.x + 1, newPosition.y))
         newPosition.x++;
 
     return newPosition;
