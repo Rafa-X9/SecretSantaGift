@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title>Level 1</title>
+    <link rel="stylesheet" href="../style.css">
+</head>
+
+<body>
+
+    <h2>You can't walk into obstacles!</h2>
+
+    <div id="loss-container">
+    </div>
+
+    <div id="grid-container">
+    </div>
+
+    <div id="button-container">
+    </div>
+
+    <script src="../game.js"></script>
+    <script>
+        generateGrid(10, 3);
+        setStartingPosition(1, 0);
+        setFinalPosition(1, 9, "levels/3.html");
+        setObstacles([
+            { x: 0, y: 2 },
+            { x: 1, y: 2 },
+            { x: 1, y: 4 },
+            { x: 2, y: 4 },
+            { x: 0, y: 6 },
+            { x: 1, y: 6 },
+            { x: 1, y: 8 },
+            { x: 2, y: 8 },
+        ]);
+    </script>
+</body>
+
+</html>
