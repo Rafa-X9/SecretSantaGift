@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title>Level 5</title>
+    <link rel="stylesheet" href="../style.css">
+</head>
+
+<body>
+    <h2>Get recket Evan</h2>
+    <div id="loss-container">
+    </div>
+
+    <div id="grid-container">
+    </div>
+
+    <div id="button-container">
+    </div>
+
+    <script src="../game.js"></script>
+    <script>
+        generateGrid(7, 7);
+        setStartingPosition(3, 0);
+        setFinalPosition(1, 6, "levels/6.html");
+
+        setObstacles([
+            { x: 4, y: 2, },
+            { x: 4, y: 3, },
+            { x: 3, y: 3, }
+        ]);
+
+        setImpossibleEvans([
+            { x: 0, y: 0 }
+        ]);
+    </script>
+</body>
+
+</html>
