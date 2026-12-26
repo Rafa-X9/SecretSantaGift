@@ -161,7 +161,7 @@ function movePlayerTo(x, y) {
 function checkForEnd() {
     const endSquare = document.querySelector(".end-square");
     if (endSquare.classList.contains("player"))
-        window.location.href = `/${next}`;
+        window.location.href = `${next}`;
 }
 
 // Checks if the player is in the same square as an ImpossibleEvan.

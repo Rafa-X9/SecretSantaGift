@@ -19,7 +19,7 @@ div.grid-square {
 }
 
 div.player {
-    background-image: url("/images/chelseaLogo.jpg");
+    background-image: url("images/chelseaLogo.jpg");
     background-position: center;
     background-size: contain;
 }
@@ -29,19 +29,19 @@ div#button-container {
 }
 
 div.end-square {
-    background-image: url("/images/chequeredFlag.jpg");
+    background-image: url("images/chequeredFlag.jpg");
     background-position: center;
     background-size: contain;
 }
 
 div.obstacle {
-    background-image: url("/images/prohibited.webp");
+    background-image: url("images/prohibited.webp");
     background-position: center;
     background-size: contain;
 }
 
 div.impossibleEvan {
-    background-image: url("/images/impossibleEvan.png");
+    background-image: url("images/impossibleEvan.png");
     background-position: center;
     background-size: contain;
 }
