@@ -185,7 +185,6 @@ function playerLost() {
 }
 
 // Makes a move for each ImpossibleEvan on the grid.
-// For now, each ImpossibleEvan moves one square upwards.
 function moveImpossibleEvans() {
     const newSquaresList = [];
     for (let i = 0; i < impossibleEvans.length; i++) {
