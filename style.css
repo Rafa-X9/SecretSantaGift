@@ -25,7 +25,7 @@ div.player {
 }
 
 div#button-container {
-    margin-top: 20px;
+    margin-top: 30px;
 }
 
 div.end-square {
@@ -44,4 +44,10 @@ div.impossibleEvan {
     background-image: url("images/impossibleEvan.png");
     background-position: center;
     background-size: contain;
+}
+
+button {
+    width: 75px;
+    height: 75px;
+    font-size: 30px;
 }

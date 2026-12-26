@@ -55,7 +55,7 @@ function generateGrid(length, height) {
 // There must be a div with the id "button-container" in the document.
 function generateButtons() {
     const html = `
-        <button onclick="moveUp()" style="margin-left: 27px; margin-bottom: 5px;">^</button> <br>
+        <button onclick="moveUp()" style="margin-left: 79px; margin-bottom: 5px;">^</button> <br>
         <button onclick="moveLeft()">&lt;</button>
         <button onclick="moveDown()">v</button>
         <button onclick="moveRight()">&gt;</button>
